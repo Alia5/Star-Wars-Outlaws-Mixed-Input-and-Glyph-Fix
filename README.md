@@ -4,8 +4,8 @@ Mixed input for [SW Outlaws](https://store.steampowered.com/app/2842040/):
 use a gamepad and mouse **at the same time**, without the game switching between them.
 
 - Mouse input no longer switches the game to keyboard/mouse mode. Keyboard input still does.
-- While in gamepad mode, mouse buttons, mouse look and the other keyboard/mouse bindings work alongside the gamepad.
-- Mouse input no longer changes the last used device, so gamepad button prompts (e.g. PlayStation icons) stay.
+- Gamepad button prompts stay on mouse input, instead of flickering to keyboard prompts.
+- The controller button icons can be set to a fixed type, e.g. Xbox or PlayStation.
 
 ## Installation
 
@@ -13,6 +13,16 @@ use a gamepad and mouse **at the same time**, without the game switching between
 2. Extract it into the SW Outlaws install directory, next to `<game_dir>/Outlaws.exe`.
 
 To uninstall, delete `dinput8.dll` and `SWOutlawsMixedInput.dll` from the game directory.
+
+## Configuration
+
+`SWOutlawsMixedInput.toml`, next to `SWOutlawsMixedInput.dll`:
+
+```toml
+# xbox, ps4, ps5, switch, stadia
+# Unset: the game detects the controller
+glyphs = "ps5"
+```
 
 ## Logs
 

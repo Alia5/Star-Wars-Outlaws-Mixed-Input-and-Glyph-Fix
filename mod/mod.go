@@ -1,5 +1,11 @@
 package mod
 
+import (
+	"github.com/Alia5/SWOutlawsMixedInput/config"
+	"github.com/Alia5/SWOutlawsMixedInput/mod/glyphs"
+	"github.com/Alia5/SWOutlawsMixedInput/mod/mixedinput"
+)
+
 type Mod interface {
 	Name() string
 	Install() error
@@ -9,16 +15,22 @@ type Mod interface {
 
 var mods = []Mod{}
 
-func All() []Mod {
+func All(cfg *config.Global) []Mod {
 	if len(mods) == 0 {
-		mods = []Mod{}
+		mods = []Mod{
+			mixedinput.New(),
+		}
+
+		if cfg.Glyphs != "" {
+			mods = append(mods, glyphs.New(cfg.Glyphs))
+		}
 	}
 
 	return mods
 }
 
 func ModByType[T any]() T {
-	for _, mod := range All() {
+	for _, mod := range mods {
 		if m, ok := mod.(T); ok {
 			return m
 		}

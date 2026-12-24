@@ -1,0 +1,5 @@
+## SWOutlawsMixedInput configuration.
+
+## Controller button icons: xbox, ps4, ps5, switch, stadia
+## Unset: the game detects the controller
+# glyphs = "ps5"

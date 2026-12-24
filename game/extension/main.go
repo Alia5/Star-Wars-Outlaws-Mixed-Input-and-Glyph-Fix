@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 
+	"github.com/Alia5/SWOutlawsMixedInput/config"
 	"github.com/Alia5/SWOutlawsMixedInput/console"
 	"github.com/Alia5/SWOutlawsMixedInput/hook"
 	"github.com/Alia5/SWOutlawsMixedInput/log"
@@ -32,10 +33,14 @@ func init() {
 func serve() {
 	library, libraryErr := modulePath()
 
+	moduleDir := ""
 	logFile := ""
 	if libraryErr == nil {
-		logFile = filepath.Join(filepath.Dir(library), logFileName)
+		moduleDir = filepath.Dir(library)
+		logFile = filepath.Join(moduleDir, logFileName)
 	}
+
+	cfg, cfgErr := config.Load(moduleDir)
 
 	var consoleErr error
 	if os.Getenv(logConsoleEnv) != "" {
@@ -59,18 +64,23 @@ func serve() {
 		slog.Error("console unavailable", "err", consoleErr)
 	}
 
+	if cfgErr != nil {
+		slog.Error("config load failed, using defaults", "err", cfgErr)
+	}
+
 	slog.Info("SWOutlawsMixedInput loaded",
 		"pid", os.Getpid(),
 		"version", meta.Version,
 		"commit", meta.Commit,
 		"date", meta.Date,
-		"library", library)
+		"library", library,
+		"glyphs", cfg.Glyphs)
 
-	installMods()
+	installMods(&cfg)
 }
 
-func installMods() {
-	for _, m := range mod.All() {
+func installMods(cfg *config.Global) {
+	for _, m := range mod.All(cfg) {
 		logger := slog.With("mod", m.Name())
 
 		err := m.Install()

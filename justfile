@@ -1,7 +1,7 @@
 set windows-shell := ["powershell.exe", "-NoProfile", "-Command"]
 
 binary_name := "SWOutlawsMixedInput"
-extension_pkg := "./swomi/extension"
+extension_pkg := "./game/extension"
 loader_dir := "loader"
 dist_dir := "./dist/"
 mkdir_p := if os_family() == "windows" { "New-Item -ItemType Directory -Force" } else { "mkdir -p" }
@@ -41,12 +41,13 @@ build-loader type="Debug":
     cmake --build {{ loader_dir }}/build --config {{ type }}
 
 win-resource:
-    goversioninfo {{ versioninfo_flags }} -description "SWOutlawsMixedInput" -o swomi/extension/resource_windows_amd64.syso -original-name {{ binary_name }}.dll versioninfo.json
+    goversioninfo {{ versioninfo_flags }} -description "SWOutlawsMixedInput" -o game/extension/resource_windows_amd64.syso -original-name {{ binary_name }}.dll versioninfo.json
 
 build-swomi type="Debug": win-resource
     {{ mkdir_p }} {{ dist_dir }}
     go build -buildmode=c-shared -trimpath -ldflags "{{ if type == "Release" { ldflags_release } else { ldflags_common } }}" -o {{ extension_path }} {{ extension_pkg }}
     {{ if os_family() == "windows" { "if (Test-Path " + header_path + ") { Remove-Item " + header_path + " }" } else { "rm -f " + header_path } }}
+    cp config/configs/{{ binary_name }}.toml {{ dist_dir }}
 
 [arg("type", pattern="Debug|Release")]
 build type="Debug": (build-swomi type) (build-loader type)
