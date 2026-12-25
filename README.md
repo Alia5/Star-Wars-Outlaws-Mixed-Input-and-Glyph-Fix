@@ -23,6 +23,10 @@ To uninstall, delete `dinput8.dll` and `SWOutlawsMixedInput.dll` from the game d
 # Unset/deleted: true
 mixed_input = true
 
+# Mouse sensitivity in menus and photo mode
+# Unset/deleted: 0.1
+mouse_stick_sensitivity = 0.1
+
 # xbox, ps4, ps5, switch, stadia
 # Unset/deleted: the game auto detects the controller
 glyphs = "ps5"

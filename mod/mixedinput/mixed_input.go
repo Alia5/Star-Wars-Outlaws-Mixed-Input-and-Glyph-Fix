@@ -43,11 +43,16 @@ type MixedInput struct {
 	gameManagerAddress    uintptr
 	playerInputOffset     uintptr
 	rightStickMoved       bool
+
+	mouseStickSensitivity float32
+	previousMovementX     float32
+	previousMovementY     float32
 }
 
-func New() *MixedInput {
+func New(mouseStickSensitivity float32) *MixedInput {
 	return &MixedInput{
-		log: log.TraceLoggerWith("mod", name),
+		log:                   log.TraceLoggerWith("mod", name),
+		mouseStickSensitivity: mouseStickSensitivity,
 	}
 }
 

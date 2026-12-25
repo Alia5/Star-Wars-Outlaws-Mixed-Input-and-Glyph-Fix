@@ -4,6 +4,10 @@
 ## Unset: true
 # mixed_input = false
 
+## Mouse sensitivity in menus and photo mode
+## Unset: 0.1
+# mouse_stick_sensitivity = 0.1
+
 ## Controller button icons: xbox, ps4, ps5, switch, stadia
 ## Unset: the game detects the controller
 # glyphs = "ps5"

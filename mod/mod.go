@@ -18,7 +18,7 @@ var mods = []Mod{}
 func All(cfg *config.Global) []Mod {
 	if len(mods) == 0 {
 		if cfg.MixedInput {
-			mods = append(mods, mixedinput.New())
+			mods = append(mods, mixedinput.New(cfg.MouseStickSensitivity))
 		}
 
 		if cfg.Glyphs != "" {
