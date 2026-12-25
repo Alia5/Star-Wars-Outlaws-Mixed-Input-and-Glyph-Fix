@@ -7,6 +7,8 @@ import (
 	"unsafe"
 )
 
+const JmpRel8 = 0xEB
+
 type CodePatch struct {
 	mtx     sync.Mutex
 	address uintptr

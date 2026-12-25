@@ -17,6 +17,41 @@ func TestSignatures(t *testing.T) {
 			Err:     nil,
 		},
 		{
+			Name:    "SUCCESS_UpdateShipMouseSteering",
+			Pattern: mixedinput.UpdateShipMouseSteeringPattern,
+			Err:     nil,
+		},
+		{
+			Name:    "SUCCESS_ShipMouseMovement",
+			Pattern: mixedinput.ShipMouseMovementPattern,
+			Err:     nil,
+		},
+		{
+			Name:    "SUCCESS_DispatchEvent",
+			Pattern: mixedinput.DispatchEventPattern,
+			Err:     nil,
+		},
+		{
+			Name:    "SUCCESS_UpdateMenuCursor",
+			Pattern: mixedinput.UpdateMenuCursorPattern,
+			Err:     nil,
+		},
+		{
+			Name:    "SUCCESS_PlayerInput",
+			Pattern: mixedinput.PlayerInputPattern,
+			Err:     nil,
+		},
+		{
+			Name:    "SUCCESS_MouseMovement",
+			Pattern: mixedinput.MouseMovementPattern,
+			Err:     nil,
+		},
+		{
+			Name:    "SUCCESS_SetActionValue",
+			Pattern: mixedinput.SetActionValuePattern,
+			Err:     nil,
+		},
+		{
 			Name:    "FAIL_AmbiguousPattern",
 			Pattern: pattern.MustParse("48 8B 07"),
 			Err:     hook.ErrAmbiguousMatch,

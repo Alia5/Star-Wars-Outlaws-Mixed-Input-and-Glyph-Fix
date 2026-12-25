@@ -15,3 +15,12 @@ func (m *MixedInput) setActiveDevice(inputDevices, device uintptr) uintptr {
 
 	return m.setActiveDeviceDetour.CallOriginal(inputDevices, device)
 }
+
+func (m *MixedInput) gamepadActive() bool {
+	inputDevices := *(*uintptr)(unsafe.Pointer(m.inputDevicesAddress))
+	if inputDevices == 0 {
+		return false
+	}
+
+	return *(*game.DeviceType)(unsafe.Pointer(inputDevices + m.activeDeviceOffset)) == game.DeviceTypeGamepad
+}
