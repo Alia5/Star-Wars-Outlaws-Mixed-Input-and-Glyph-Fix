@@ -1,5 +1,9 @@
 ## SWOutlawsMixedInput configuration.
 
+## Mouse input keeps the gamepad active: true, false
+## Unset: true
+# mixed_input = false
+
 ## Controller button icons: xbox, ps4, ps5, switch, stadia
 ## Unset: the game detects the controller
 # glyphs = "ps5"

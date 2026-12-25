@@ -19,6 +19,10 @@ To uninstall, delete `dinput8.dll` and `SWOutlawsMixedInput.dll` from the game d
 `SWOutlawsMixedInput.toml`, next to `SWOutlawsMixedInput.dll`:
 
 ```toml
+# true, false
+# Unset/deleted: true
+mixed_input = true
+
 # xbox, ps4, ps5, switch, stadia
 # Unset/deleted: the game auto detects the controller
 glyphs = "ps5"

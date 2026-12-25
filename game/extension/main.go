@@ -74,6 +74,7 @@ func serve() {
 		"commit", meta.Commit,
 		"date", meta.Date,
 		"library", library,
+		"mixedInput", cfg.MixedInput,
 		"glyphs", cfg.Glyphs)
 
 	installMods(&cfg)
